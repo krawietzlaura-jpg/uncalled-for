@@ -1,421 +1,47 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uncalled For Entwurf</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<title>Uncalled For — coming soon</title>
+<meta name="description" content="Uncalled For curates participatory, experience-based art and culture formats. Coming soon.">
+<meta name="robots" content="noindex">
 <style>
-:root{
-  --bg:#ffffff; --ink:#1f1f1d; --muted:#8b8b86; --faint:#c4c4bf; --rule:#dcdcd8; --tile:#efefec;
-  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --fs:13px; --lh:1.38;
-  --pad:8px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#161615; --ink:#e7e7e2; --muted:#8e8e88; --faint:#55554f; --rule:#2f2f2c; --tile:#222220; color-scheme:dark; }
-}
-:root[data-theme="dark"]{ --bg:#161615; --ink:#e7e7e2; --muted:#8e8e88; --faint:#55554f; --rule:#2f2f2c; --tile:#222220; color-scheme:dark; }
-
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:400 var(--fs)/var(--lh) var(--font);margin:0;padding-inline:var(--pad);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-em,i{font-style:italic}
-.muted{color:var(--muted)}
-
-.app{display:flex;flex-direction:column;height:100%}
-
-/* ——— Kopfzeile mit Filtern ——— */
-header{border-bottom:1px solid var(--rule);padding-block:var(--pad) 10px;display:grid;grid-template-columns:1fr 2fr;gap:10px var(--pad)}
-.brand{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.brand h1{font:inherit;margin:0}
-.brand .count{color:var(--muted);font-variant-numeric:tabular-nums}
-.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px var(--pad)}
-.fgroup{display:flex;flex-direction:column}
-.fgroup .flabel{color:var(--muted)}
-.fopts{display:flex;flex-wrap:wrap;gap:0 .6em}
-.fopt{color:var(--muted);white-space:nowrap}
-.fopt sup{font-size:.72em;margin-left:1px;font-variant-numeric:tabular-nums}
-.fopt:hover{color:var(--ink)}
-.fopt[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-.fopt[disabled]{color:var(--faint);cursor:default}
-.reset{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
-.reset[hidden]{display:none!important}
-
-/* ——— Drei Spalten ——— */
-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
-.col{min-height:0;overflow-y:auto;padding-block:var(--pad) 40px;scrollbar-width:thin}
-.col{padding-right:var(--pad)}
-.col + .col{border-left:1px solid var(--rule);padding-left:var(--pad)}
-
-/* About fließt beim Scrollen nach links zu einem schmalen Rücken */
-#c-about{position:relative;overflow:hidden}
-.col{overflow-anchor:none}
-.about-inner{will-change:transform,opacity}
-.spine{position:absolute;inset:var(--pad) 0 var(--pad) 0;display:flex;align-items:center;justify-content:flex-end;
-  writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;opacity:0;visibility:hidden;cursor:pointer}
-.spine span{overflow:hidden;text-overflow:ellipsis;max-height:100%}
-.spine:hover{color:var(--muted)}
-
-.colhead{padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:10px;display:flex;justify-content:space-between}
-
-/* About */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:12px var(--pad)}
-.about p{margin:0}
-.about .wide{grid-column:1 / 3}
-.about hr{grid-column:1 / 3;border:0;border-top:1px solid var(--rule);margin:14px 0 0;width:100%}
-.about dl{grid-column:1 / 3;display:grid;grid-template-columns:1fr 1fr;gap:10px var(--pad);margin:0}
-.about dt{margin:0}
-.about dd{margin:0;color:var(--muted)}
-
-/* Magazin */
-.mag{display:flex;flex-direction:column}
-.mag article{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
-.mag article[hidden]{display:none!important}
-.ph{aspect-ratio:4/3;max-width:100%;background:var(--tile);display:flex;align-items:flex-end;padding:6px;color:var(--muted);margin-bottom:8px}
-.ph.tall{aspect-ratio:3/2}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--pad)}
-.pair .meta{font-style:italic}
-.mag p{margin:8px 0 0;max-width:60ch}
-.draft{display:inline-block;color:var(--muted)}
-
-/* Formate */
-.fmt{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
-.fmt[hidden]{display:none!important}
-.fmt .pair{align-items:start;grid-template-columns:1fr 2fr}
-.fmt .when{font-variant-numeric:tabular-nums}
-.fmt .when .dl{color:var(--muted)}
-.fmt .title{margin-bottom:2px}
-.fmt .meta{font-style:italic}
-.more{margin-top:8px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.detail{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px var(--pad)}
-.detail[hidden]{display:none!important}
-.detail dt{color:var(--muted);margin:0}
-.detail dd{margin:0}
-.detail .go{grid-column:1 / 3;margin-top:4px}
-.empty{color:var(--muted);padding-top:4px}
-
-footer{border-top:1px solid var(--rule);padding-block:6px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
-
-/* Tabs nur mobil */
-.tabs{display:none}
-
-@media (max-width: 900px){
-  header{grid-template-columns:1fr}
-  .filters{grid-template-columns:1fr 1fr}
-  .brand{flex-direction:row;align-items:baseline}
-}
-@media (max-width: 700px){
-  html,body{height:auto}
-  .app{height:auto}
-  .filters{grid-template-columns:1fr}
-  .tabs{display:flex;gap:1.2em;padding-block:8px;border-bottom:1px solid var(--rule);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
-  .tabs button{color:var(--muted)}
-  .tabs button[aria-selected="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-  main{display:block}
-  .col{overflow:visible;padding-block:10px 30px;padding-right:0}
-  .col + .col{border-left:0;padding-left:0;margin-left:0}
-  .col:not(.on){display:none}
-  .spine{display:none!important}
-  main{grid-template-columns:none!important}
-  .about-inner{transform:none!important;opacity:1!important;width:auto!important}
-}
-@media (prefers-reduced-motion: no-preference){
-  .fmt,.mag article{transition:opacity .15s}
-}
+  :root { --ink:#100E0E; --muted:#2E4A52; --bg:#F8FAFC; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body {
+    background:var(--bg); color:var(--ink);
+    font:400 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:32px; text-align:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  .logo { width:min(260px, 60vw); height:auto; display:block; }
+  .logo path { fill:currentColor; }
+  p { margin:40px 0 0; letter-spacing:.02em; }
+  a { color:var(--muted); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .contact { margin-top:8px; }
 </style>
-
-<div class="app">
-  <header>
-    <div class="brand">
-      <h1>Uncalled For</h1>
-      <div><span class="count" id="count" aria-live="polite"></span> <button class="reset" id="reset" hidden>Filter zurücksetzen</button></div>
-    </div>
-    <div class="filters" id="filters"></div>
-  </header>
-
-  <nav class="tabs" role="tablist" aria-label="Bereiche">
-    <button role="tab" id="t-formate" aria-selected="true" data-col="c-formate">Formate</button>
-    <button role="tab" id="t-magazin" aria-selected="false" data-col="c-magazin">Magazin</button>
-    <button role="tab" id="t-about" aria-selected="false" data-col="c-about">About</button>
-  </nav>
-
-  <main>
-    <section class="col" id="c-about" aria-label="About">
-      <button class="spine" id="spine" aria-label="About wieder aufklappen"><span>About</span></button>
-      <div class="about-inner">
-      <div class="colhead"><span>About</span></div>
-      <div class="about">
-        <p class="wide">Uncalled For sammelt Kulturformate, bei denen man mitmacht statt zuschaut: Workshops, Walks, Lesekreise, Labs und Open Calls, vor allem in Berlin. Jede Empfehlung führt direkt zum konkreten Termin, nicht in einen Veranstaltungskalender.</p>
-        <p>Kuratiert von<br>Laura Krawietz<br>Berlin</p>
-        <p class="muted">Kontakt folgt<br>Instagram folgt</p>
-        <hr>
-        <dl>
-          <dt>Reflective Spaces</dt><dd>Kuratorische Programme, Themenführungen</dd>
-          <dt>Discursive Formats</dt><dd>Panels, Gesprächsreihen, Denkformate</dd>
-          <dt>Immersive Practice</dt><dd>Schreibwerkstätten, Forschungsprogramme</dd>
-          <dt>Professional Programs</dt><dd>Open Calls, Residencies, Fellowships</dd>
-        </dl>
-        <hr>
-        <p class="wide muted">Hinweise auf Formate gern per Mail.</p>
-      </div>
-      </div>
-    </section>
-
-    <section class="col" id="c-magazin" aria-label="Magazin">
-      <div class="colhead"><span>Magazin</span><span class="muted" id="magcount"></span></div>
-      <div class="mag" id="mag"></div>
-    </section>
-
-    <section class="col on" id="c-formate" aria-label="Formate">
-      <div class="colhead"><span>Formate</span><span class="muted">nach Datum</span></div>
-      <div id="list"></div>
-      <p class="empty" id="empty" hidden>Keine Formate für diese Auswahl. Nimm einen Filter heraus oder <button class="reset" data-reset>setze alle zurück</button>.</p>
-    </section>
-  </main>
-
-  <footer><span>© Uncalled For 2026</span><span>Entwurf · Beispieldaten aus der Shortlist</span></footer>
-</div>
-
-<script>
-const FORMATE = [
-{t:"(Open) Archive for Urbanism – Außensicht: Wem gehört der öffentliche Raum?",f:"Talk & Lecture",th:["Society & Politics","Art & Aesthetics"],host:"nGbK / station urbaner kulturen",city:"Berlin",time:"one-time event",access:"open access",pre:"open to all",costs:"Eintritt frei",dur:"",ds:"2026-08-29",de:"2026-08-29",dl:"",url:"https://ngbk.de/de/programm/termine/open-archive-for-urbanism-gespraech",lang:["Deutsch","Englisch"]},
-{t:"A Night of Knowing Nothing – Film Screening & Conversation",f:"Talk & Lecture",th:["Society & Politics","Art & Aesthetics"],host:"SAVVY Contemporary",city:"Berlin",time:"one-time event",access:"",pre:"open to all",costs:"",dur:"",ds:"2026-09-01",de:"2026-09-01",dl:"",url:"https://savvy-contemporary.com/en/events/2026/a-night-of-knowing-nothing/",lang:["Englisch"]},
-{t:"Blattwelten – Begegnungen mit Pflanzen",f:"Walk & Tour",th:["Ecology & Nature","Sensory & Somatic"],host:"Botanischer Garten Berlin",city:"Berlin",time:"one-time event",access:"registration",pre:"open to all",costs:"15 Euro zzgl. Garteneintritt",dur:"180 Minuten",ds:"2026-09-03",de:"2026-09-03",dl:"",url:"https://www.bo.berlin/de/kannst-du-den-klee-knistern-hoeren-1",lang:["Deutsch"]},
-{t:"Call for entries: Residencies Januar bis Juli 2027",f:"Open Call & Residency",th:["Body & Movement","Art & Aesthetics"],host:"PACT Zollverein",city:"Essen",time:"one-time event",access:"application",pre:"practitioners",costs:"",dur:"",ds:"",de:"",dl:"2026-09-28",url:"https://www.pact-zollverein.de/en/feed/call-for-entries-residencies-january-july-2027",lang:["Englisch"]},
-{t:"Community Kunst- und Forschungswochen: Umweltgerechtigkeit in Berlin",f:"Retreat & Lab",th:["Ecology & Nature","Society & Politics"],host:"Urbane Praxis e.V.",city:"Berlin",time:"series",access:"application",pre:"open to all",costs:"kostenfrei",dur:"ca. 25–30 Stunden in drei Blöcken",ds:"2026-09-19",de:"2026-10-24",dl:"2026-09-09",url:"https://www.urbanepraxis.berlin/event/community-kunst-und-forschungswochen-umweltgerechtigkeit-in-berlin/",lang:["Deutsch"]},
-{t:"Führungen im Prinzessinnengarten Kollektiv",f:"Walk & Tour",th:["Ecology & Nature","Society & Politics"],host:"Prinzessinnengarten Kollektiv Berlin",city:"Berlin",time:"ongoing",access:"registration",pre:"open to all",costs:"",dur:"ca. 60 Minuten",ds:"",de:"",dl:"",url:"https://prinzessinnengarten-kollektiv.net/fuehrungen/",lang:["Deutsch","Englisch"]},
-{t:"Historischer Stadtrundgang: Trans Geschichte im NS",f:"Walk & Tour",th:["Society & Politics"],host:"Sophiensæle mit Educat Kollektiv",city:"Berlin",time:"series",access:"registration",pre:"open to all",costs:"10 Euro / 3 Euro ermäßigt",dur:"3 Stunden",ds:"2026-09-27",de:"2026-10-04",dl:"",url:"https://sophiensaele.com/de/stueck/historischer-stadtrundgang-trans-geschichte-im-ns",lang:["Deutsch","Englisch"]},
-{t:"How To: Trans sensibles Arbeiten in den darstellenden Künsten",f:"Workshop",th:["Society & Politics","Art & Aesthetics"],host:"Performing Arts Programm Berlin",city:"Berlin",time:"one-time event",access:"registration",pre:"practitioners",costs:"",dur:"10–14 Uhr",ds:"2026-08-31",de:"2026-08-31",dl:"2026-08-24",url:"https://pap-berlin.de/de/event/how-trans-sensibles-arbeiten-den-darstellenden-kuensten",lang:["Deutsch"]},
-{t:"Let’s read Sarah Kirsch",f:"Reading",th:["Language & Writing","Art & Aesthetics"],host:"Haus für Poesie",city:"Berlin",time:"one-time event",access:"registration",pre:"open to all",costs:"8 Euro / 5 Euro ermäßigt",dur:"ab 17.30 Uhr",ds:"2026-09-23",de:"2026-09-23",dl:"",url:"https://www.hausfuerpoesie.org/de/programm/mitmachen-let-s-read-sarah-kirsch",lang:["Deutsch"]},
-{t:"Lyrikklub – digitale Poesiewerkstatt",f:"Workshop",th:["Language & Writing"],host:"Haus für Poesie",city:"Berlin",time:"series",access:"registration",pre:"open to all",costs:"Eintritt frei",dur:"18–20 Uhr, letzter Sonntag im Monat",ds:"2026-09-27",de:"",dl:"",url:"https://www.hausfuerpoesie.org/de/programm/lyrikklub-digitale-poesiewerkstatt-ab-18-jahre-september-2026",lang:["Deutsch"]},
-{t:"Money as a Weapon with Ulrike Herrmann",f:"Talk & Lecture",th:["Society & Politics"],host:"KW Institute for Contemporary Art",city:"Berlin",time:"one-time event",access:"registration",pre:"open to all",costs:"Eintritt frei",dur:"1,5 Stunden",ds:"2026-09-04",de:"2026-09-04",dl:"",url:"https://www.kw-berlin.de/en/events/money-as-a-weapon-with-ulrike-herrmann",lang:["Englisch"]},
-{t:"On Lingering – Reading Group",f:"Reading",th:["Language & Writing","Society & Politics"],host:"ZK/U – Zentrum für Kunst und Urbanistik",city:"Berlin",time:"series",access:"registration",pre:"open to all",costs:"",dur:"2 Stunden, alle zwei Wochen sonntags",ds:"2026-09-06",de:"2026-10-04",dl:"",url:"https://www.zku-berlin.org/timeline/on-lingering-2/",lang:["Englisch"]},
-{t:"Open Call 2027: The Kitchen",f:"Open Call & Residency",th:["Culinary & Taste","Society & Politics"],host:"foodculture days",city:"Vevey",time:"one-time event",access:"application",pre:"practitioners",costs:"",dur:"",ds:"",de:"",dl:"2026-08-31",url:"https://opencall.foodculturedays.com/en",lang:["Englisch","Französisch"]},
-{t:"Open Call: Culinary Residency",f:"Open Call & Residency",th:["Culinary & Taste","Art & Aesthetics"],host:"DAS MINSK Kunsthaus Potsdam",city:"Potsdam",time:"one-time event",access:"application",pre:"practitioners",costs:"1.000 Euro pro Monat, Reisekosten, möblierte Wohnung, Deutschlandticket",dur:"4 Monate",ds:"",de:"",dl:"2026-09-05",url:"https://dasminsk.de/en/residency",lang:["Deutsch","Englisch"]},
-{t:"Open Lab Abend: Wer hat Angst vor Klima",f:"Workshop",th:["Ecology & Nature","Art & Aesthetics"],host:"Futurium",city:"Berlin",time:"one-time event",access:"registration",pre:"open to all",costs:"kostenlos",dur:"17–20 Uhr",ds:"2026-09-17",de:"2026-09-17",dl:"",url:"https://futurium.de/de/open-lab-abend/open-lab-abend-wer-hat-angst-vor-klima",lang:["Deutsch"]},
-{t:"Residenzstipendien 2027",f:"Open Call & Residency",th:["Art & Aesthetics","Language & Writing"],host:"Stiftung Künstlerdorf Schöppingen",city:"Schöppingen",time:"one-time event",access:"application",pre:"practitioners",costs:"1.500 Euro pro Monat, Unterkunft inklusive",dur:"2 bis 6 Monate",ds:"2027-02-01",de:"2027-12-31",dl:"2026-08-31",url:"https://www.stiftung-kuenstlerdorf.de/en/application_process",lang:["Deutsch","Englisch"]},
-{t:"Somatic Exercises in the Exhibition",f:"Workshop",th:["Sensory & Somatic","Body & Movement"],host:"KW Institute for Contemporary Art",city:"Berlin",time:"series",access:"registration",pre:"open to all",costs:"Eintritt frei",dur:"2 Stunden",ds:"2026-08-28",de:"2026-08-28",dl:"",url:"https://www.kw-berlin.de/en/events/somatic-exercises-in-the-exhibition",lang:["Englisch"]},
-{t:"Space for Practice",f:"Workshop",th:["Body & Movement","Ecology & Nature"],host:"Floating University Berlin",city:"Berlin",time:"series",access:"open access",pre:"open to all",costs:"kostenlos",dur:"montags 9–11 Uhr",ds:"2026-08-24",de:"2026-10-05",dl:"",url:"https://floating-berlin.org/programmes/space-for-practice/",lang:["Deutsch"]},
-{t:"Workshop: Kreative Geschichtsschreibung",f:"Workshop",th:["Society & Politics","Language & Writing"],host:"Sophiensæle",city:"Berlin",time:"one-time event",access:"registration",pre:"open to all",costs:"3–10 Euro",dur:"3 Stunden",ds:"2026-09-26",de:"2026-09-26",dl:"",url:"https://sophiensaele.com/de/stueck/workshop-kreative-geschichtsschreibung",lang:["Deutsch"]},
-{t:"nGbK-Lecture: REALismus gegen Faschismus",f:"Talk & Lecture",th:["Society & Politics","Art & Aesthetics"],host:"nGbK",city:"Berlin",time:"one-time event",access:"open access",pre:"open to all",costs:"Eintritt frei",dur:"",ds:"2026-09-05",de:"2026-09-05",dl:"",url:"https://ngbk.de/de/programm/termine/ngbk-lecture-realismus-gegen-faschismus",lang:["Deutsch"]},
-{t:"silent reading @ LCB IV",f:"Reading",th:["Language & Writing","Sensory & Somatic"],host:"Literarisches Colloquium Berlin",city:"Berlin",time:"series",access:"open access",pre:"open to all",costs:"Eintritt frei",dur:"16–19 Uhr",ds:"2026-09-14",de:"2026-09-14",dl:"",url:"https://lcb.de/programm/silent-reading-lcb-3-2/",lang:["Deutsch"]}
-];
-
-// Platzhalter fürs Magazin, als Entwurf markiert
-const MAGAZIN = [
-{kind:"Interview",title:"Wasser denken mit Astrida Neimanis",th:["Ecology & Nature","Language & Writing"],meta:"Hydrofeminismus, Körper als Gewässer",text:"Gespräch mit der Autorin von „Bodies of Water“ über ihre Keynote in Berlin und darüber, was eine Idee mit dem eigenen Körper macht.",img:"tall"},
-{kind:"Auswahl",title:"Schreiben im Herbst",th:["Language & Writing"],meta:"Fünf Formate, bei denen man selbst schreibt",text:"Vom Lyrikklub bis zur Reading Group: eine Auswahl für alle, die lieber mitschreiben als zuhören.",img:""},
-{kind:"Porträt",title:"Haus für Poesie",th:["Language & Writing","Art & Aesthetics"],meta:"Kulturbrauerei, Prenzlauer Berg",text:"Warum ein Literaturhaus seine Gäste zum Mitlesen einlädt und was dabei anders ist als bei einer klassischen Lesung.",img:""},
-{kind:"Essay",title:"Zuschauen verlernen",th:["Society & Politics","Art & Aesthetics"],meta:"Über partizipative Formate",text:"Was passiert, wenn das Publikum keins mehr ist? Ein Text über Kulturorte, die Teilnahme ernst meinen.",img:""},
-{kind:"Auswahl",title:"Draußen, mit Pflanzen",th:["Ecology & Nature","Sensory & Somatic"],meta:"Walks und Labs im Grünen",text:"Führungen, Gartenpraxis und ein Nachmittag im Botanischen Garten.",img:""}
-];
-
-const GROUPS = [
- {key:"f",label:"Format",opts:["Open Call & Residency","Workshop","Course","Retreat & Lab","Performance & Experience","Talk & Lecture","Walk & Tour","Reading"]},
- {key:"th",label:"Thema",opts:["Body & Movement","Language & Writing","Sensory & Somatic","Ecology & Nature","Culinary & Taste","Art & Aesthetics","Society & Politics"],multi:true},
- {key:"access",label:"Zugang",opts:["open access","registration","application"]},
- {key:"time",label:"Rhythmus",opts:["one-time event","series","ongoing"]},
- {key:"city",label:"Ort",opts:null}
-];
-GROUPS[4].opts=[...new Set(FORMATE.map(x=>x.city))].sort((a,b)=>(a==="Berlin"?-1:b==="Berlin"?1:a.localeCompare(b,"de")));
-
-const state={}; GROUPS.forEach(g=>state[g.key]=new Set());
-
-const val=(item,key)=>Array.isArray(item[key])?item[key]:[item[key]];
-function matches(item,skip){
-  return GROUPS.every(g=>{
-    if(g.key===skip) return true;
-    const sel=state[g.key]; if(!sel.size) return true;
-    return val(item,g.key).some(v=>sel.has(v));
-  });
-}
-function magMatches(item){
-  const th=state.th; return !th.size || item.th.some(v=>th.has(v));
-}
-
-// Datum
-const MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
-const d=s=>{const [y,m,dd]=s.split("-").map(Number);return {y,m,dd}};
-const fmt=(s,withYear=true)=>{const x=d(s);return `${x.dd}. ${MON[x.m-1]}${withYear?" "+x.y:""}`};
-function when(it){
-  if(it.time==="ongoing"&&!it.ds) return "laufend";
-  if(it.ds&&it.de&&it.de!==it.ds) return `${fmt(it.ds,d(it.ds).y!==d(it.de).y)} –<br>${fmt(it.de)}`;
-  if(it.ds) return fmt(it.ds) + (it.time==="series"&&!it.de?"<br>fortlaufend":"");
-  return "";
-}
-const sortKey=it=>it.ds||it.dl||"9999";
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-const LABEL={"open access":"ohne Anmeldung","registration":"mit Anmeldung","application":"mit Bewerbung","one-time event":"einmalig","series":"Reihe","ongoing":"laufend","open to all":"für alle offen","prior experience helpful":"Vorerfahrung hilfreich","practitioners":"für Praktiker:innen"};
-
-// Formate rendern
-const list=document.getElementById("list");
-const sorted=[...FORMATE].sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
-sorted.forEach((it,i)=>{
-  const el=document.createElement("article");
-  el.className="fmt";
-  const w=when(it);
-  const dl=it.dl?`<div class="dl">Frist ${fmt(it.dl)}</div>`:"";
-  const rows=[
-    ["Wer",it.host],["Zugang",LABEL[it.access]||"noch unklar"],["Für wen",LABEL[it.pre]],
-    ["Rhythmus",LABEL[it.time]],it.dur?["Dauer",it.dur]:null,it.costs?["Kosten",it.costs]:null,["Sprache",it.lang.join(", ")]
-  ].filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-  el.innerHTML=`
-    <div class="pair">
-      <div class="when">${w||""}${dl}</div>
-      <div>
-        <div class="title">${esc(it.t)}</div>
-        <div class="meta">${esc(it.f)}<br>${it.th.map(esc).join(", ")}<br>${esc(it.city)}${it.costs?", "+esc(it.costs.length>28?it.costs.split(",")[0]:it.costs):""}</div>
-        <button class="more" aria-expanded="false" aria-controls="d${i}">(Mehr…)</button>
-        <dl class="detail" id="d${i}" hidden>${rows}<a class="go" href="${it.url}" target="_blank" rel="noopener">Zum Termin ↗</a></dl>
-      </div>
-    </div>`;
-  el._item=it;
-  el.querySelector(".more").addEventListener("click",e=>{
-    const b=e.currentTarget, dd=el.querySelector(".detail"), open=b.getAttribute("aria-expanded")==="true";
-    b.setAttribute("aria-expanded",String(!open)); dd.hidden=open; b.textContent=open?"(Mehr…)":"(Weniger)";
-  });
-  list.appendChild(el);
-});
-
-// Magazin rendern
-const mag=document.getElementById("mag");
-MAGAZIN.forEach(m=>{
-  const a=document.createElement("article");
-  a.innerHTML=`${m.img!==undefined&&m.kind!=="Auswahl"?`<div class="ph ${m.img}">Bild folgt</div>`:""}
-    <div class="pair"><div>${esc(m.kind)}<br>${esc(m.title)}</div><div class="meta">${esc(m.meta)}<br>${m.th.map(esc).join(", ")}</div></div>
-    <p>${esc(m.text)}</p><span class="draft">Entwurf</span>`;
-  a._item=m; mag.appendChild(a);
-});
-
-// Filter rendern
-const fwrap=document.getElementById("filters");
-GROUPS.forEach(g=>{
-  const box=document.createElement("div"); box.className="fgroup";
-  box.innerHTML=`<span class="flabel">${g.label}</span><div class="fopts"></div>`;
-  const opts=box.querySelector(".fopts");
-  g.opts.forEach(o=>{
-    const b=document.createElement("button");
-    b.className="fopt"; b.setAttribute("aria-pressed","false"); b.dataset.g=g.key; b.dataset.v=o;
-    b.innerHTML=`${esc(o)}<sup></sup>`;
-    b.addEventListener("click",()=>{ const s=state[g.key]; s.has(o)?s.delete(o):s.add(o); update(); });
-    opts.appendChild(b);
-  });
-  fwrap.appendChild(box);
-});
-
-function reset(){ GROUPS.forEach(g=>state[g.key].clear()); update(); }
-document.getElementById("reset").addEventListener("click",reset);
-document.querySelector("[data-reset]").addEventListener("click",reset);
-
-function update(){
-  let n=0;
-  list.querySelectorAll(".fmt").forEach(el=>{const ok=matches(el._item); el.hidden=!ok; if(ok) n++;});
-  let m=0;
-  mag.querySelectorAll("article").forEach(el=>{const ok=magMatches(el._item); el.hidden=!ok; if(ok) m++;});
-  document.getElementById("count").textContent=`${n} von ${FORMATE.length} Formaten`;
-  document.getElementById("magcount").textContent=state.th.size?`${m} passend zum Thema`:"";
-  document.getElementById("empty").hidden=n>0;
-  const any=GROUPS.some(g=>state[g.key].size);
-  document.getElementById("reset").hidden=!any;
-  fwrap.querySelectorAll(".fopt").forEach(b=>{
-    const g=b.dataset.g, v=b.dataset.v, on=state[g].has(v);
-    const c=FORMATE.filter(it=>matches(it,g)&&val(it,g).includes(v)).length;
-    b.setAttribute("aria-pressed",String(on));
-    b.querySelector("sup").textContent=c;
-    b.disabled=!on&&c===0;
-  });
-}
-update();
-
-
-// Erst fließt About nach links, danach scrollen Magazin und Formate
-(function(){
-  const main=document.querySelector("main"), about=document.getElementById("c-about");
-  const inner=about.querySelector(".about-inner"), spine=document.getElementById("spine");
-  const cols=[document.getElementById("c-magazin"),document.getElementById("c-formate")];
-  const MIN=28, RANGE=420, PAUSE=250;   // PAUSE: ms Ruhe nach dem Einklappen               // Rückenbreite, Scrollweg bis ganz eingeklappt
-  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wide=()=>window.matchMedia("(min-width: 701px)").matches;
-  let cur=0, target=0, raf=null, foldedAt=0;
-  const clamp=v=>Math.min(1,Math.max(0,v));
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-
-  function render(){
-    const full=main.clientWidth/3, e=ease(cur), w=full-(full-MIN)*e;
-    main.style.gridTemplateColumns=`${w}px 1fr 1fr`;
-    inner.style.width=`${full-16}px`;
-    inner.style.transform=`translateX(${-(full-w)}px)`;
-    inner.style.opacity=clamp(1-e*1.4);
-    inner.style.visibility=e>0.98?"hidden":"visible";
-    const so=clamp((e-0.55)/0.45);
-    spine.style.opacity=so; spine.style.visibility=so>0?"visible":"hidden";
-  }
-  // tween: zeitgesteuertes Öffnen, genauso ruhig wie das Einklappen
-  let tween=null, prev=0;
-  function tick(now){
-    if(tween){
-      const k=reduce?1:clamp((now-tween.t0)/tween.dur);
-      cur=tween.from+(tween.to-tween.from)*k;   // Kurve steckt schon in ease() beim Rendern
-      if(k>=1){ cur=tween.to; tween=null; }
-    } else {
-      cur+=(target-cur)*(reduce?1:0.12);
-      if(Math.abs(target-cur)<0.001) cur=target;
-    }
-    if(cur>=0.97 && prev<0.97) foldedAt=performance.now();
-    prev=cur;
-    render();
-    raf=(tween||cur!==target)?requestAnimationFrame(tick):null;
-  }
-  function go(t){ tween=null; target=clamp(t); if(!raf) raf=requestAnimationFrame(tick); }
-  function glide(t,dur=1100){
-    target=clamp(t);
-    if(Math.abs(cur-target)<0.001) return;
-    tween={from:cur,to:target,t0:performance.now(),dur:dur*Math.abs(cur-target)};
-    if(!raf) raf=requestAnimationFrame(tick);
-  }
-  const colOf=el=>cols.find(c=>c.contains(el));
-
-  // Mausrad und Trackpad: solange About nicht ganz weg ist, bewegt der Scroll nur About
-  main.addEventListener("wheel",e=>{
-    if(!wide()) return;
-    const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
-    const col=colOf(e.target);
-    if(dy>0 && target<1){ e.preventDefault(); go(target+dy/RANGE); }
-    else if(dy>0 && (cur<0.97 || performance.now()-foldedAt<PAUSE)){ e.preventDefault(); }  // kurze Pause zum Orientieren
-    else if(dy<0 && target>0 && (!col || col.scrollTop<=0)){ e.preventDefault(); if(!tween) glide(0); }
-  },{passive:false});
-
-  // Scrollleiste, Tastatur, Touch: sobald eine Spalte scrollt, ist About eingeklappt
-  // Nur echte Eingaben zählen, nicht Verschiebungen durch das Umbrechen der Spalten
-  let lastInput=0; const mark=()=>{lastInput=performance.now()};
-  ["wheel","pointerdown","touchmove","keydown"].forEach(ev=>main.addEventListener(ev,mark,{passive:true}));
-  document.addEventListener("keydown",mark);
-
-  // Oben angekommen: About öffnet sich wieder, egal in welcher Spalte
-  cols.forEach(c=>{
-    let last=0;
-    c.addEventListener("scroll",()=>{
-      if(!wide()) return;
-      const top=c.scrollTop, byUser=performance.now()-lastInput<400;
-      if(top<=0 && last>0 && target>0) glide(0);
-      else if(byUser && top>0 && top>last && target<1) go(1);
-      last=top;
-    },{passive:true});
-  });
-
-  spine.addEventListener("click",()=>{ cols.forEach(c=>c.scrollTo({top:0,behavior:reduce?"auto":"smooth"})); glide(0); });
-  window.addEventListener("resize",()=>{ if(wide()) render(); });
-  if(wide()) render();
-})();
-
-// Mobile Tabs
-document.querySelectorAll(".tabs button").forEach(t=>t.addEventListener("click",()=>{
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",String(x===t)));
-  document.querySelectorAll(".col").forEach(c=>c.classList.toggle("on",c.id===t.dataset.col));
-}));
-</script>
+</head>
+<body>
+  <h1 style="margin:0">
+    <svg class="logo" role="img" aria-label="Uncalled For" viewBox="0 0 1000 860" xmlns="http://www.w3.org/2000/svg">
+      <path d="M78.1341 249.704C39.4497 249.704 2.17212 216.996 2.17212 168.814V0H44.0215V164.242C44.0215 193.784 61.957 208.556 86.9259 208.556C109.433 208.556 129.83 192.378 129.83 165.297V0H171.68V246.187H129.83V225.437C121.39 239.505 102.751 249.704 78.1341 249.704Z"/>
+      <path d="M192.832 246.187V0H234.682V178.31L340.185 0H380.979V246.187H339.13V84.407L244.177 246.187H192.832Z"/>
+      <path d="M127.162 560.024C60.6951 560.024 1.96525 509.732 1.96525 433.765C1.96525 357.096 61.0468 306.803 126.458 306.803C166.198 306.803 201.365 322.629 225.279 355.689L193.277 384.176C178.155 359.206 154.241 347.951 127.162 347.951C83.554 347.951 45.2214 381.011 45.2214 433.765C45.2214 485.816 84.2573 518.876 127.162 518.876C155.296 518.876 178.155 504.808 193.277 481.596L226.686 508.676C203.827 542.791 167.604 560.024 127.162 560.024Z"/>
+      <path d="M226.749 556.507L299.194 310.32H348.077L426.501 556.507H382.893L373.75 524.503H278.094L269.654 556.507H226.749ZM288.644 484.761H362.144L323.812 352.172L288.644 484.761Z"/>
+      <path d="M442.192 556.507V310.32H484.041V516.765H515.692V556.507H442.192Z"/>
+      <path d="M536.636 556.507V310.32H578.485V516.765H610.136V556.507H536.636Z"/>
+      <path d="M631.08 556.507V310.32H786.872V350.062H672.929V411.608H763.31V451.35H672.929V516.765H786.872V556.507H631.08Z"/>
+      <path d="M802.591 556.507L828.966 350.062H802.591V310.32H881.014C959.086 310.32 996.012 369.405 996.012 429.897C996.012 492.498 956.273 556.507 881.014 556.507H802.591ZM849.715 516.765H881.366C927.435 516.765 952.756 472.452 952.756 429.545C952.756 389.1 930.249 350.062 881.366 350.062H870.816L849.715 516.765Z"/>
+      <path d="M24.2656 856.483V751.326H0V711.584H24.2656V610.296H174.431V650.038H66.115V711.584H150.869V751.326H66.115V856.483H24.2656Z"/>
+      <path d="M290.937 860C224.822 860 165.741 810.059 165.741 733.389C165.741 657.423 224.822 606.779 290.937 606.779C356.701 606.779 416.134 657.423 416.134 733.389C416.134 810.059 356.701 860 290.937 860ZM208.997 733.389C208.997 786.144 247.33 818.852 290.937 818.852C334.194 818.852 372.878 786.144 372.878 733.389C372.878 681.339 334.194 647.927 290.937 647.927C247.33 647.927 208.997 681.339 208.997 733.389Z"/>
+      <path d="M426.75 856.483V610.296H517.834C566.014 610.296 589.928 643.004 589.928 675.36C589.928 707.716 566.365 740.775 519.241 740.775H468.6V751.326H529.791L548.078 816.741H580.081V856.483H517.131V855.076L499.195 791.068H468.6V856.483H426.75ZM468.6 701.033H518.186C537.176 701.033 546.672 688.372 546.672 675.36C546.672 662.699 537.176 650.038 518.186 650.038H468.6V701.033Z"/>
+      <path d="M400.083 206.363H1000V246.084H400.083V206.363Z"/>
+    </svg>
+  </h1>
+  <p>Coming soon.</p>
+  <p class="contact"><a href="mailto:hi@thisisuncalledfor.com">hi@thisisuncalledfor.com</a></p>
+</body>
+</html>
